@@ -52,6 +52,7 @@
             "@php artisan test"
         ],
         "post-autoload-dump": [
+            "@php -r \"if (!file_exists('database/database.sqlite') && !copy('database/demo.sqlite', 'database/database.sqlite')) { exit(1); }\"",
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi",
             "@php artisan filament:upgrade"
